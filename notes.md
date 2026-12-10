@@ -64,33 +64,31 @@ Charts (on the 1000-row sample): [chart 1](docs/chart1_signups_per_month.png),
   cancellations after 2026-09-24 as churned).
 - For the Slackbot: the semantic layer fixed the obvious trap but isn't a guarantee. An
   unclear question should get a question back ("all or paid?"); if the user doesn't know,
-  use the established metric and say which one. Known metrics should come from defined
-  queries (my golden queries), with the code shown next to the answer.
+  use the established metric and say which one. Known metrics should follow a well-tracked
+  path in the semantic layer, with the work shown next to the answer.
 
 ## Reflection
 
-I think PandasAI is most useful in the Slackbot for exploring, like the follow-up
-questions that come out of an EDA first pass or from a user, where a quick answer matters
-more than a guaranteed number. For known metrics it actually looked quite promising: with
-my semantic layer rules it made a good call to only count paid plans (should have said so
-though...), but it still counted scheduled cancellations as churn, so I'm not sure yet if
-a richer semantic layer is enough or if defined queries should answer those. Either way
-the bot should ask back when a question is unclear, suggest a default and confirm it, and
-show the code or numbers with the answer, since a chart that runs isn't always a correct
-chart.
+PandasAI looked like a good tool for the Slackbot and with my semantic layer rules it even
+picked a sensible path (only paid plans). The catch is that it doesn't say what it did and
+it can still be wrong, so the bot has to make it show its work and confirm with the user.
+It also needs different guard rails per mode, like a lighter set for verified answers from
+the semantic layer and a stricter one for exploratory answers.
 
-## For later: golden queries in the Slackbot
+## For later: ideas for the Slackbot
 
-General practice, not something I tested here. Kept for the Slackbot lesson.
+Not tested here, partly general practice and partly my own thinking.
 
-- Golden query: a named, reviewed query for one metric, with a plain definition,
-  parameters with allowed values, an owner, and a test with a known result.
-- The LLM picks the golden query and fills in the parameters; code checks the parameters,
-  runs the SQL and formats the number. The LLM never writes SQL on this path.
-- No golden query fits, or the question is unclear: ask back, or answer with PandasAI and
-  label it "exploratory".
-- In Slack, show which kind of answer it is ("verified metric" or "exploratory"), the
-  number first, then the definition, filters and data date. SQL or code one click away.
-  For charts, the numbers behind them in a thread reply. A "not what I meant" button.
-- Questions that keep coming back as exploratory become golden queries. Keep a list of
-  test questions with expected results and rerun it when the prompt, model or data changes.
+- At least two modes, maybe more later. Well-tracked questions are covered by the semantic
+  layer (its metrics and rules) and get labelled "verified". Everything else gets labelled
+  "exploratory". Each mode has its own guard rails, lighter for verified and stricter for
+  exploratory.
+- The user might be a stakeholder with a business question and not a data person. So show
+  the work in plain words first: what was counted, which filters and the data date (like
+  "paid subscriptions active on 2026-09-24"). The code is one click away for whoever wants
+  it (it's in `response.last_code_executed`).
+- Unclear question: ask back and suggest a default, then confirm before answering.
+- Feedback: a "not what I meant" or "looks wrong" button. Flagged answers get reviewed.
+  Exploratory questions that keep coming back become defined metrics.
+- A list of test questions with expected answers. Rerun it when the prompt, model or data
+  changes.
