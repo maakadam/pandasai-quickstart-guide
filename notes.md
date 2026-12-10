@@ -2,6 +2,8 @@
 
 Quick notes from trying PandasAI.
 
+The notebook is committed without outputs. Results are written here and charts are in `docs/`.
+
 ## 1. Asking for data that isn't there
 
 - Asked the `users` table (1000 rows: `user_id`, `signup_date`, `country`, `device_type`):
@@ -60,8 +62,8 @@ Charts (on the 1000-row sample): [chart 1](docs/chart1_signups_per_month.png),
   defensible. But the question didn't say paid, and it chose without saying so. All
   subscriptions would be 25,641.
 - Churn per paid plan: correct monthly 37.6%, annual 6.4%. Plain 29.5% / 5.2% (only
-  `status = 'expired'`). With rules 39.4% / 6.7% (read `end_date`, but counted scheduled
-  cancellations after 2026-09-24 as churned).
+  `status = 'expired'`). With rules 39.4% / 6.7% (read `end_date`, but also counted end
+  dates after the last day of data, 2026-09-24, as churned).
 - For the Slackbot: the semantic layer fixed the obvious trap but isn't a guarantee. An
   unclear question should get a question back ("all or paid?"); if the user doesn't know,
   use the established metric and say which one. Known metrics should follow a well-tracked
