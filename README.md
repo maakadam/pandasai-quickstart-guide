@@ -1,3 +1,62 @@
+# PandasAI quickstart: my experiments (Week 5, Lesson 1)
+
+This is my copy of the course's PandasAI quickstart. I ran the course notebook and then
+tried PandasAI on other tables and with different questions. The goal was to see what role
+it could play in the Week 5 Slackbot.
+
+The course README is further down and unchanged.
+
+## Where to look
+
+| File | What's in it |
+| --- | --- |
+| [`notes.md`](notes.md) | **Start here.** My findings (6 notes) and the reflection |
+| [`experiments.ipynb`](experiments.ipynb) | My own experiments: charts, other tables and question phrasings |
+| [`docs/`](docs/) | The three charts from note 4 |
+| [`pandasai_quickstart_guide.ipynb`](pandasai_quickstart_guide.ipynb) | The course notebook (unchanged) |
+| [`scripts/check_credentials.py`](scripts/check_credentials.py) | Checks that no password or API key gets committed |
+
+Both notebooks are committed without outputs. The results are written up in `notes.md`.
+
+## What I found (short version)
+
+1. [Asking for data that isn't there](notes.md#1-asking-for-data-that-isnt-there):
+   no revenue column, so it got blocked with a "malicious query" error. Wrong message for
+   the user.
+2. [Sample vs full table](notes.md#2-sample-vs-full-table): the course loads 1000 rows.
+   3 of 4 countries got a different answer on the full table.
+3. [Getting the chart out](notes.md#3-getting-the-chart-out): the image path is in
+   `response.value`. That's what the bot would send to Slack.
+4. [A chart that looks fine but is wrong](notes.md#4-a-chart-that-looks-fine-but-is-wrong):
+   months plotted as text ended up in the wrong order.
+5. [Semantic layer: better, not a guarantee](notes.md#5-semantic-layer-better-not-a-guarantee):
+   my Week 2 rules fixed the obvious trap (active subs went from 27,028 to 8,340). But it
+   still picked "paid only" without saying so.
+6. [More than one table: answered anyway](notes.md#6-more-than-one-table-answered-anyway):
+   with two tables that don't link it guessed a join. The answer looked right but only by luck.
+
+## Reflection
+
+PandasAI looked like a good tool for the Slackbot and with my semantic layer rules it even
+picked a sensible path (only paid plans). The catch is that it doesn't say what it did and
+it can still be wrong, so the bot has to make it show its work and confirm with the user.
+The bot also needs different guard rails per mode, like a lighter set for verified
+answers from the semantic layer and a stricter one for exploratory answers.
+
+More ideas for the bot are in [For later](notes.md#for-later-ideas-for-the-slackbot).
+
+## Running it yourself
+
+Setup is the same as in the course README below (Poetry and a `.env` with the OpenAI key
+and the database details). Then open `experiments.ipynb` and run it top to bottom. After
+the three setup cells the sections don't depend on each other. Section 2 has the Week 2 rules pasted in, so nothing
+else is needed.
+
+PandasAI creates `datasets/`, `exports/` and `pandasai.log` when it runs. They're
+gitignored because `datasets/` holds the database password in plain text.
+
+---
+
 # PandasAI Introduction
 
 An interactive guide for using PandasAI with SQL databases and the Semantic Layer. This project demonstrates how to analyze data through natural language using PandasAI, connecting directly to PostgreSQL databases and creating reusable semantic layer configurations.
