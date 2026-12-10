@@ -7,6 +7,6 @@ Design rules with their reasons, grouped by component. Updated in the same PR as
   experiments with other tables and question phrasings, plus a short reflection.
 
 ## Notebooks
-- **The course notebook stays as the teacher wrote it.** Its only changes are our question
-  in the open "[Ask your question here]" cell and the outputs of running it. Our own
-  experiments go in `experiments.ipynb`, so a diff of the course notebook shows only our runs.
+- **The course notebook is left unchanged.** Our experiments go in `experiments.ipynb`,
+  committed without outputs; what PandasAI did and answered is written in `notes.md`.
+  Charts worth keeping are saved as PNG in `docs/` and linked from `notes.md`.
