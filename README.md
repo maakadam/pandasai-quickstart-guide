@@ -23,10 +23,10 @@ Both notebooks are committed without outputs. The results are written up in `not
 1. [Asking for data that isn't there](notes.md#1-asking-for-data-that-isnt-there):
    no revenue column, so it got blocked with a "malicious query" error. Wrong message for
    the user.
-2. [Sample vs full table](notes.md#2-sample-vs-full-table): the course loads 1000 rows.
-   3 of 4 countries got a different answer on the full table.
-3. [Getting the chart out](notes.md#3-getting-the-chart-out): the image path is in
-   `response.value`. That's what the bot would send to Slack.
+2. [Sample vs full table](notes.md#2-sample-vs-full-table): it answered from a 1000-row
+   sample without saying so. The bot should say which data it used.
+3. [Getting the chart out](notes.md#3-getting-the-chart-out): the image can come back as
+   a file path or a `data:image` string. The bot needs to be careful how it catches it.
 4. [A chart that looks fine but is wrong](notes.md#4-a-chart-that-looks-fine-but-is-wrong):
    months plotted as text ended up in the wrong order.
 5. [Semantic layer: better, not a guarantee](notes.md#5-semantic-layer-better-not-a-guarantee):
