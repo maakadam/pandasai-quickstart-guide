@@ -18,17 +18,21 @@ The notebook is committed without outputs. Results are written here and charts a
 
 ## 2. Sample vs full table
 
-- Asked "most popular device type per country" twice in the course notebook: on the first
-  1000 rows and on the full table via `pai.create()`. 3 of 4 countries got a different answer.
-- PandasAI was right both times, for the data it got. The course loads the first 1000 rows
-  (`LIMIT 1000`) and that decides the answer.
-- For the Slackbot: answer from the full table (or say it's a sample), not a quick preview.
+- The course loads the first 1000 rows (`LIMIT 1000`). On the full table 3 of 4 countries
+  got a different "most popular device type".
+- That's the setup and not PandasAI. But it answered both with the same confidence and
+  didn't say it only saw a sample.
+- For the Slackbot: load the full table and say which data the answer is based on.
 
 ## 3. Getting the chart out
 
-- A chart comes back as a `ChartResponse`. The file path is in `response.value` (it can
-  also be a `data:image` string).
-- For the Slackbot: use `response.value` to get the image file and send it to Slack.
+- A chart comes back as a `ChartResponse` and not as a plain answer. It has no `.path`.
+  The image is in `response.value`.
+- `response.value` is usually a file path in `exports/`. But it can also be a `data:image`
+  string. So the same kind of question can come back in two shapes.
+- For the Slackbot: we need to be careful how we catch the image output. Check if the
+  answer is a chart or text first. Then handle both a file path and a `data:image` string
+  before sending it to Slack.
 
 ## 4. A chart that looks fine but is wrong
 
